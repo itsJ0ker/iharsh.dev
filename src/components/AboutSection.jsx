@@ -100,8 +100,8 @@ export function AboutSection() {
 
     const ctx = gsap.context(() => {
       // 1. Reveal main WHO AM I title letters/words
-      gsap.fromTo('.about-title-word', 
-        { y: 35, opacity: 0, rotate: 3 }, 
+      gsap.fromTo('.about-title-word',
+        { y: 35, opacity: 0, rotate: 3 },
         {
           y: 0, opacity: 1, rotate: 0,
           stagger: 0.1,
@@ -168,7 +168,7 @@ export function AboutSection() {
       className="relative z-10 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-slate-100 dark:bg-[#050507] text-slate-950 dark:text-white transition-colors duration-300 overflow-hidden border-t-2 border-slate-950 dark:border-neutral-800 shadow-[0_-20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_-20px_50px_rgba(0,0,0,0.6)]"
     >
       <div className="max-w-6xl mx-auto relative z-10">
-        
+
         {/* ========================================================================= */}
         {/* HERO BANNER - BRUTALIST CARD (LIGHT & DARK RESPONSIVE)                   */}
         {/* ========================================================================= */}
@@ -194,7 +194,7 @@ export function AboutSection() {
             {/* Subtitle with left vertical accent line */}
             <div className="border-l-[3px] border-slate-950 dark:border-white pl-4 sm:pl-6 my-6 sm:my-8">
               <p className="text-slate-900 dark:text-white text-lg sm:text-2xl md:text-3xl font-bold tracking-tight leading-snug font-sans">
-                Architecting at the intersection of Artificial Intelligence, clean code, and intuitive design
+                Designing intelligent systems with clean code and intuitive user experiences.
               </p>
             </div>
 
@@ -207,13 +207,11 @@ export function AboutSection() {
                     key={tab.id}
                     onClick={() => setActiveTab(idx)}
                     title={`Switch to ${tab.title}`}
-                    className={`w-9 h-9 sm:w-11 sm:h-11 border-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.9)] cursor-pointer transition-all duration-300 flex items-center justify-center font-mono text-xs font-black ${
-                      tab.squareBg
-                    } ${
-                      isActive
+                    className={`w-9 h-9 sm:w-11 sm:h-11 border-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.9)] cursor-pointer transition-all duration-300 flex items-center justify-center font-mono text-xs font-black ${tab.squareBg
+                      } ${isActive
                         ? 'scale-115 rotate-0 ring-2 ring-purple-600 dark:ring-cyan-400 z-40 shadow-[6px_6px_0px_0px_rgba(124,58,237,0.5)] dark:shadow-[6px_6px_0px_0px_rgba(56,189,248,0.5)]'
                         : `${tab.rotate} ${tab.hoverRotate} opacity-90 hover:opacity-100 hover:scale-105`
-                    }`}
+                      }`}
                   >
                     {idx === 0 ? (
                       <Code className="w-4 h-4" />
@@ -261,11 +259,10 @@ export function AboutSection() {
                     <button
                       key={t.id}
                       onClick={() => setActiveTab(idx)}
-                      className={`px-4 py-2 text-xs font-mono font-black uppercase border-2 transition-all cursor-pointer ${
-                        activeTab === idx
-                          ? 'bg-slate-950 text-white border-slate-950 dark:bg-white dark:text-black dark:border-white shadow-[3px_3px_0px_0px_rgba(0,0,0,0.8)] dark:shadow-[3px_3px_0px_0px_rgba(56,189,248,0.6)]'
-                          : 'bg-slate-100 text-slate-900 border-slate-950 hover:bg-slate-950 hover:text-white dark:bg-[#141418] dark:text-slate-300 dark:border-neutral-700 dark:hover:border-white dark:hover:text-white'
-                      }`}
+                      className={`px-4 py-2 text-xs font-mono font-black uppercase border-2 transition-all cursor-pointer ${activeTab === idx
+                        ? 'bg-slate-950 text-white border-slate-950 dark:bg-white dark:text-black dark:border-white shadow-[3px_3px_0px_0px_rgba(0,0,0,0.8)] dark:shadow-[3px_3px_0px_0px_rgba(56,189,248,0.6)]'
+                        : 'bg-slate-100 text-slate-900 border-slate-950 hover:bg-slate-950 hover:text-white dark:bg-[#141418] dark:text-slate-300 dark:border-neutral-700 dark:hover:border-white dark:hover:text-white'
+                        }`}
                     >
                       0{idx + 1}. {t.id}
                     </button>
@@ -303,7 +300,7 @@ export function AboutSection() {
                         <Terminal className="w-3.5 h-3.5 text-cyan-400" />
                       </div>
                       <pre className="leading-relaxed font-bold overflow-x-auto whitespace-pre-wrap sm:whitespace-pre text-[9px] xs:text-[11px] sm:text-xs">
-{`class Developer:
+                        {`class Developer:
     name = "Harsh"
     degree = "BCA (Data Science)"
     focus = "Self-Taught AI & Full-Stack"
@@ -357,7 +354,7 @@ export function AboutSection() {
         {/* BENTO GRID: DETAILS & JOURNEY                                            */}
         {/* ========================================================================= */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          
+
           {/* Card 1: Journey & Bio (7 Cols) */}
           <div
             ref={journeyCardRef}
@@ -422,7 +419,7 @@ export function AboutSection() {
                     <p className="text-[10px] font-mono text-purple-800 dark:text-cyan-400 mb-3 font-black uppercase">
                       Specialization: Data Science (Self-Taught AI/ML)
                     </p>
-                    
+
                     <ul className="space-y-2">
                       {[
                         { title: 'Data Analytics & Statistics', desc: 'Exploratory data analysis, predictive modeling, data pipelines' },
