@@ -15,7 +15,7 @@ export function InteractiveTerminal() {
   const [inputVal, setInputVal] = useState('')
   const [isTypingSimulated, setIsTypingSimulated] = useState(false)
   const terminalBodyRef = useRef(null)
-  
+
   // GSAP animation refs
   const sectionRef = useRef(null)
   const terminalWrapperRef = useRef(null)
@@ -128,7 +128,7 @@ Mission: Building reliable digital systems powered by modern AI algorithms.`,
               Resolution: Responsive Hires
               DE: Brutalist Glassmorphic
               WM: GSAP ScrollTrigger
-              CPU: BCA Scholar Core (9.8 CGPA)
+              CPU: BCA Scholar Core
               Memory: 16GB / 64GB Passion`,
           })
           break
@@ -232,8 +232,8 @@ Mission: Building reliable digital systems powered by modern AI algorithms.`,
   }, [])
 
   return (
-    <section 
-      id="terminal" 
+    <section
+      id="terminal"
       ref={sectionRef}
       className="relative py-28 px-4 sm:px-6 lg:px-8 bg-blueprint-grid bg-slate-100 dark:bg-[#050507] text-slate-950 dark:text-white transition-colors duration-300 overflow-hidden border-t-2 border-slate-950 dark:border-neutral-800 shadow-[0_-20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_-20px_50px_rgba(0,0,0,0.6)]"
     >
