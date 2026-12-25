@@ -1,76 +1,32 @@
-# ✦ HARSH — DEVELOPER PORTFOLIO & AI OS ✦
+# Harsh — Developer Portfolio (`iharsh.dev`)
 
-[![Vite](https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62B)](https://vite.dev)
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://greensock.com)
-[![WebGPU Ready](https://img.shields.io/badge/WebGPU-Ready-emerald?style=for-the-badge)](https://gpuweb.github.io/gpuweb/)
+Personal portfolio for **Harsh**, a Full-Stack Developer & Applied AI Developer (BCA Graduate, 2026 — Data Science elective specialization). Designed with a neo-brutalist Developer OS aesthetic supporting both dark and light themes, reduced-motion preferences, keyboard navigation, and an interactive terminal synced with centralized portfolio data.
 
-Welcome to my developer portfolio! Designed with a **high-contrast neobrutalist aesthetic**, this single-page application serves as a dynamic portal to my background as an **AI & Machine Learning Practitioner** and **Full-Stack Software Engineer**.
+## Key Features
 
----
+- **Centralized Content Source (`src/data/portfolio.js`):** Keeps Hero, Projects, Experience, Skills, About, Terminal, and Contact aligned.
+- **Featured Projects & Case Studies:** Architecture SVG diagrams, concise problem/role/outcome summaries, verified public GitHub links, and explicit `"Source private"` states where repositories are private.
+- **Interactive Terminal (`#terminal`):** Read-only in-browser command shell supporting `help`, `about`, `projects`, `experience`, `skills`, `contact`, `neofetch`, `whoami`, and `clear`.
+- **Dedicated Résumé Route (`#/resume`):** Safe hash routing separated from in-page section anchors, with desktop iframe preview, mobile fallback, and direct PDF download.
+- **Accessible Contact Form (`#contact`):** Client-side validation, associated labels, inline error/status feedback, duplicate-submit protection, honeypot field, and graceful fallback when `VITE_WEB3FORMS_KEY` is not configured.
+- **Dark & Light Themes + Reduced Motion:** High-contrast theme tokens, custom cursor disabled on coarse pointers, and `prefers-reduced-motion` support across CSS, Lenis, GSAP, and Framer Motion.
 
-## 🚀 Key Features
+## Tech Stack
 
-*   **⚡ Brutalist Terminal Console:** An interactive, fully functional in-browser CLI emulator. Type commands like `about`, `skills`, `projects`, or `contact` to explore my portfolio dynamically.
-*   **🌗 Universal Contrast Theme System:** Transitions smoothly between high-contrast dark mode and neo-blueprint light theme.
-*   **📑 Full-Screen PDF Viewer Routing:** A dedicated client-side hash route (`#/resume`) showing a fullscreen interactive resume preview with download and external tab handles.
-*   **⚙️ Core Status Console:** An interactive dashboard calculating average capability scores, focuses, and simulating real-time system metrics (like live uptime indicators).
-*   **📬 Web3Forms Integration:** Direct-to-inbox contact portal using secure client-side API requests.
-*   **🌀 Cinematic Motion:** Smooth scrolling driven by Lenis and fluid animation staggers controlled via GSAP ScrollTrigger.
-
----
-
-## 🛠️ Tech Stack & Tooling
-
-| Layer | Technologies & Libraries |
+| Layer | Technologies |
 | :--- | :--- |
-| **Core Framework** | React.js (ES6+), Vite, TypeScript |
-| **Styling & Theme** | Tailwind CSS v4, Custom CSS tokens, Brutalist grid systems |
-| **Animations** | GSAP (ScrollTrigger, context), Lenis Smooth Scroll |
+| **Framework** | React 19, Vite 8 |
+| **Styling** | Tailwind CSS v4, CSS custom properties |
+| **Motion** | Framer Motion, GSAP (ScrollTrigger), Lenis |
 | **Icons** | Lucide React |
-| **Contact API** | Web3Forms Gateway |
+| **Contact API** | Web3Forms (optional via env key) |
 
----
-
-## 📂 Project Structure
-
-```text
-myportfolio/
-├── public/                 # Static assets
-│   └── resume.pdf          # Full-size resume document
-├── src/
-│   ├── components/         # Page components
-│   │   ├── ui/
-│   │   │   └── motion-footer.jsx
-│   │   ├── AboutSection.jsx
-│   │   ├── CinematicFooter.jsx
-│   │   ├── ContactSection.jsx
-│   │   ├── CustomCursor.jsx
-│   │   ├── ExperienceSection.jsx
-│   │   ├── HeroSection.jsx
-│   │   ├── InteractiveTerminal.jsx
-│   │   ├── MagneticButton.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── ProjectsSection.jsx
-│   │   ├── ResumePage.jsx
-│   │   └── TechStackSection.jsx
-│   ├── App.jsx             # Main router & theme provider
-│   ├── index.css           # Custom scrollbars, animations, variables
-│   └── main.jsx            # React root mount point
-├── .env                    # Local environment config
-├── package.json
-└── README.md
-```
-
----
-
-## ⚙️ Quick Start & Installation
+## Quick Start
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/itsJ0ker/myportfolio.git
-cd myportfolio
+git clone https://github.com/itsJ0ker/iharsh.dev.git
+cd iharsh.dev
 ```
 
 ### 2. Install dependencies
@@ -78,43 +34,28 @@ cd myportfolio
 npm install
 ```
 
-### 3. Configure the environment variables
-Create a `.env` file in the root directory:
+### 3. Configure environment variables (optional)
+Create a `.env` file in the root directory if you want live Web3Forms delivery:
 ```env
-# Get a free access key from https://web3forms.com/
 VITE_WEB3FORMS_KEY=your_web3forms_access_key_here
 ```
 
-### 4. Run the local development server
+### 4. Run locally
 ```bash
 npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173) in your browser to view the application.
 
-### 5. Build for production
-To build a highly optimized static bundle ready for deployment:
+### 5. Lint, test, and build
 ```bash
+npm run lint
+npm test
 npm run build
 ```
-Vite will compile the code to the `/dist` directory.
 
----
+## Connect
 
-## 🖥️ Terminal Cheat Sheet
-
-Type these commands in the terminal emulator at the bottom of the homepage:
-*   `help` - Lists all available commands.
-*   `about` - Displays profile summary and academic diploma status.
-*   `skills` - Outputs current tech stack proficiencies.
-*   `projects` - Shows live products and core metrics.
-*   `contact` - Outputs social handles and direct links.
-*   `clear` - Empties the command buffer.
-
----
-
-## 🤝 Connect with Me
-
-*   **LinkedIn:** [linkedin.com/in/notharsh](https://www.linkedin.com/in/notharsh/)
-*   **GitHub:** [github.com/itsJ0ker](https://github.com/itsJ0ker)
-*   **Instagram:** [@iharsh.zip](https://www.instagram.com/iharsh.zip)
-*   **Email:** [iharshbirla@gmail.com](mailto:iharshbirla@gmail.com)
+- **Portfolio:** [https://iharsh.dev](https://iharsh.dev)
+- **GitHub:** [github.com/itsJ0ker](https://github.com/itsJ0ker)
+- **LinkedIn:** [linkedin.com/in/notharsh](https://www.linkedin.com/in/notharsh/)
+- **Instagram:** [@iharsh.zip](https://www.instagram.com/iharsh.zip)
+- **Email:** [iharshbirla@gmail.com](mailto:iharshbirla@gmail.com)

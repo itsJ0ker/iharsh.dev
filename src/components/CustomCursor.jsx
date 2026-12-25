@@ -1,39 +1,45 @@
 import { useEffect, useState } from 'react'
-import { motion, useSpring } from 'framer-motion'
+import { motion, useSpring, useMotionTemplate } from 'framer-motion'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 export function CustomCursor() {
+  const prefersReducedMotion = useReducedMotion()
+  const [isFinePointer, setIsFinePointer] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
 
-  // Spring physics for smooth trailing cursor ring
-  const cursorX = useSpring(0, { stiffness: 400, damping: 28 })
-  const cursorY = useSpring(0, { stiffness: 400, damping: 28 })
+  const cursorX = useSpring(-100, { stiffness: 400, damping: 28 })
+  const cursorY = useSpring(-100, { stiffness: 400, damping: 28 })
 
-  const ringX = useSpring(0, { stiffness: 150, damping: 20 })
-  const ringY = useSpring(0, { stiffness: 150, damping: 20 })
+  const ringX = useSpring(-100, { stiffness: 150, damping: 20 })
+  const ringY = useSpring(-100, { stiffness: 150, damping: 20 })
+
+  const spotlightBg = useMotionTemplate`radial-gradient(650px circle at ${ringX}px ${ringY}px, rgba(139, 92, 246, 0.07), rgba(6, 182, 212, 0.03) 40%, transparent 75%)`
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      const { clientX, clientY } = e
-      cursorX.set(clientX)
-      cursorY.set(clientY)
-      ringX.set(clientX)
-      ringY.set(clientY)
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const fineQuery = window.matchMedia('(pointer: fine) and (hover: hover)')
+    setIsFinePointer(fineQuery.matches)
 
-      if (!isVisible) setIsVisible(true)
+    const onChange = (e) => setIsFinePointer(e.matches)
+    fineQuery.addEventListener('change', onChange)
+    return () => fineQuery.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (prefersReducedMotion || !isFinePointer) return
+
+    const handleMouseMove = (e) => {
+      cursorX.set(e.clientX)
+      cursorY.set(e.clientY)
+      ringX.set(e.clientX)
+      ringY.set(e.clientY)
+      setIsVisible(true)
     }
 
     const handleMouseOver = (e) => {
       const target = e.target
-      if (
-        target.tagName === 'BUTTON' ||
-        target.tagName === 'A' ||
-        target.closest('button') ||
-        target.closest('a') ||
-        target.classList?.contains('interactive') ||
-        target.classList?.contains('glass-card') ||
-        target.classList?.contains('glass-pill')
-      ) {
+      if (target instanceof Element && target.closest('button, a, input, textarea, [role="tab"]')) {
         setIsHovered(true)
       } else {
         setIsHovered(false)
@@ -42,8 +48,8 @@ export function CustomCursor() {
 
     const handleMouseLeave = () => setIsVisible(false)
 
-    window.addEventListener('mousemove', handleMouseMove)
-    window.addEventListener('mouseover', handleMouseOver)
+    window.addEventListener('mousemove', handleMouseMove, { passive: true })
+    window.addEventListener('mouseover', handleMouseOver, { passive: true })
     document.addEventListener('mouseleave', handleMouseLeave)
 
     return () => {
@@ -51,22 +57,20 @@ export function CustomCursor() {
       window.removeEventListener('mouseover', handleMouseOver)
       document.removeEventListener('mouseleave', handleMouseLeave)
     }
-  }, [cursorX, cursorY, ringX, ringY, isVisible])
+  }, [cursorX, cursorY, ringX, ringY, prefersReducedMotion, isFinePointer])
 
-  if (!isVisible) return null
+  if (prefersReducedMotion || !isFinePointer || !isVisible) return null
 
   return (
     <>
-      {/* Background Radial Mouse Spotlight */}
       <motion.div
-        className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-500"
-        style={{
-          background: `radial-gradient(650px circle at ${ringX.get()}px ${ringY.get()}px, rgba(139, 92, 246, 0.07), rgba(6, 182, 212, 0.03) 40%, transparent 75%)`,
-        }}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-30"
+        style={{ background: spotlightBg }}
       />
 
-      {/* Trailing Outer Ring */}
       <motion.div
+        aria-hidden="true"
         className="pointer-events-none fixed z-50 rounded-full border border-purple-400/40 backdrop-blur-[2px]"
         style={{
           left: ringX,
@@ -82,8 +86,8 @@ export function CustomCursor() {
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       />
 
-      {/* Center Precision Dot */}
       <motion.div
+        aria-hidden="true"
         className="pointer-events-none fixed z-50 rounded-full bg-cyan-400"
         style={{
           left: cursorX,
